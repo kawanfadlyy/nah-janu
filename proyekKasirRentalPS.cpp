@@ -18,7 +18,7 @@ void tampilkanHarga(int status[][JUMLAH_DURASI], string labelDurasi[], int ps);
 void tampilkanTempat(int status[][JUMLAH_TEMPAT], int ps);
 int hitungTotal(int ps, int durasi, int hargaPS3[], int hargaPS4[]);
 void halamanPembayaran(int total);
-void pesanBaru(int status[][JUMLAH_TEMPAT], int harga[][JUMLAH_DURASI], string labelDurasi);
+void pesanBaru(int status[][JUMLAH_TEMPAT], int harga[][JUMLAH_DURASI], string labelDurasi[]);
 void kosongkanTempat(int status[][JUMLAH_TEMPAT]);
 
 int main() {
@@ -36,7 +36,7 @@ int main() {
         menuUtama = bacaAngka("\n=== RENTAL PS ===\n1. Pemesanan Baru | 2. Kosongkan Tempat | 3. Keluar", 1, 3);
 
         if (menuUtama == 1) {
-            pesanBaru(status, harga, labelDurasi);
+            pesanBaru(status, harga, labelDurasi[]);
         } else if (menuUtama == 2)
         {
             kosongkanTempat(status);
