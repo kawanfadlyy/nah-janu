@@ -36,7 +36,7 @@ int main() {
         menuUtama = bacaAngka("\n=== RENTAL PS ===\n1. Pemesanan Baru | 2. Kosongkan Tempat | 3. Keluar", 1, 3);
 
         if (menuUtama == 1) {
-            pesanBaru(status, harga, labelDurasi[]);
+            pesanBaru(status, harga, labelDurasi);
         } else if (menuUtama == 2)
         {
             kosongkanTempat(status);
