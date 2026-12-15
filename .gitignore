@@ -1,0 +1,11 @@
+# Folder setting editor lokal
+.vscode/
+
+# Hasil compile cpp
+*.exe
+*.out
+*.o
+*.obj
+
+# Catatan/file sementara
+error.txt
