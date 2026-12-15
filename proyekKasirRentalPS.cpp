@@ -44,7 +44,7 @@ int main() {
     }
     cout << "Terimakasih!" << endl;
     return 0;
-        
+}
 
 void halamanPembayaran(int total) {
     int pilihBayar;
@@ -71,6 +71,26 @@ int hitungTotal(int ps, int durasi, int hargaPS3[], int hargaPS4[]) {
     }
     
     return hasil;
+}
+
+int bacaAngka(string pesan, int minimal, int maksimal) {
+    int nilai;
+    while (true) 
+    {
+        cout << pesan << endl;
+        if (cin >> nilai && nilai >= minimal && nilai <= maksimal)
+        {
+            cin.ignore(numeric_limits<streamsize>::max(), '\n'); // remove sisa baris
+            return nilai;
+        }
+        if (cin.eof()) // prevent infinite loop 
+        {
+            exit(0);
+        }
+        cout << "Input tidak valid! Masukkan angka " << minimal << "-" << maksimal << "." << endl;
+        cin.clear(); // reset status error
+        cin.ignore(numeric_limits<streamsize>::max(), '\n'); // remove invalid input
+    }
 }
 
 void kosongkanTempat(int statusPS3[], int statusPS4[]) {
