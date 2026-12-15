@@ -119,6 +119,10 @@ void tampilkanTempat(int status[][JUMLAH_TEMPAT], int ps) {
     }
 }
 
+int hitungTotal(int ps, int durasi, int harga[][JUMLAH_DURASI]) {
+    return harga[ps - 1][durasi - 1];
+}
+
 void kosongkanTempat(int statusPS3[], int statusPS4[]) {
     int ps, nomor;
 
