@@ -93,6 +93,17 @@ int bacaAngka(string pesan, int minimal, int maksimal) {
     }
 }
 
+bool adaTempatKosong(int status[][JUMLAH_TEMPAT], int ps) {
+    for (int i = 0; i < JUMLAH_TEMPAT; i++)
+    {
+        if (status[ps - 1][i] == 0)
+        {
+            return true;
+        }
+    }
+    return false;
+}
+
 void kosongkanTempat(int statusPS3[], int statusPS4[]) {
     int ps, nomor;
 
