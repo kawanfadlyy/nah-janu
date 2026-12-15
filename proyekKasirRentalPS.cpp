@@ -184,25 +184,19 @@ void pesanBaru(int status[][JUMLAH_TEMPAT], int harga[][JUMLAH_DURASI], string l
     
 }
 
-void kosongkanTempat(int statusPS3[], int statusPS4[]) {
-    int ps, nomor;
+void kosongkanTempat(int status[][JUMLAH_TEMPAT]) {
+    int ps = bacaAngka("Pilih PS yangg selesai main (1. PS3 | 2. PS4):", 1, 2);
 
-    ps = 0;
-    while (ps < 1 || ps > 2) {
-        cout << "Pilih PS yang Selesai main (1. PS3 | 2. PS4):" << endl;
-        cin >> ps;
+    int nomor = bacaAngka("Masukkan nomor tempat yang selesai main (1-5):", 1, JUMLAH_TEMPAT);
+
+    if (status[ps -1][nomor - 1] == 0)
+    {
+        cout << "Tempat " << nomor << " PS" << ps + 2 << "tempat kosong." << endl;
+    } else {
+        status[ps - 1][nomor - 1] = 0;
+        cout << "Tempat berhasil dikosongkan." << endl;
     }
-    nomor = 0;
-    while (nomor < 1 || nomor > 5) {
-        cout << "Masukkan Nomor Tempat yang Selesai main (1-5):" << endl;
-        cin >> nomor;
-        if (ps == 1) {
-            statusPS3[nomor - 1] = 0;
-        } else {
-            statusPS4[nomor - 1] = 0;
-        }
-        cout << "Tempat berhasil dikosongkan dan siap digunakan kembali." << endl;
-    }
+    
 }
 
 // The following implements type conversion functions.
