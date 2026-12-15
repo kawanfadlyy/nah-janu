@@ -46,32 +46,6 @@ int main() {
     return 0;
 }
 
-void halamanPembayaran(int total) {
-    int pilihBayar;
-
-    pilihBayar = 0;
-    while (pilihBayar < 1 || pilihBayar > 2) {
-        cout << "Pilih Metode Pembayaran (1. DANA | 2. QRIS):" << endl;
-        cin >> pilihBayar;
-        if (pilihBayar == 1) {
-            cout << "Silahkan transfer RP " << total << " ke DANA: 0812-3456-7890 a.n Rental PS" << endl;
-        } else {
-            cout << "Silahkan scan QRIS Rental PS untuk membayar sebesar RP " << total << endl;
-        }
-    }
-}
-
-int hitungTotal(int ps, int durasi, int hargaPS3[], int hargaPS4[]) {
-    int hasil;
-
-    if (ps == 1) {
-        hasil = hargaPS3[durasi - 1];
-    } else {
-        hasil = hargaPS4[durasi - 1];
-    }
-    
-    return hasil;
-}
 
 int bacaAngka(string pesan, int minimal, int maksimal) {
     int nilai;
