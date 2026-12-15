@@ -199,17 +199,3 @@ void kosongkanTempat(int status[][JUMLAH_TEMPAT]) {
     
 }
 
-// The following implements type conversion functions.
-string toString (double value) { //int also
-    stringstream temp;
-    temp << value;
-    return temp.str();
-}
-
-int toInt (string text) {
-    return atoi(text.c_str());
-}
-
-double toDouble (string text) {
-    return atof(text.c_str());
-}
