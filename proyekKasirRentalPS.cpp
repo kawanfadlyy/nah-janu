@@ -19,7 +19,7 @@ void tampilkanTempat(int status[][JUMLAH_TEMPAT], int ps);
 int hitungTotal(int ps, int durasi, int hargaPS3[], int hargaPS4[]);
 void halamanPembayaran(int total);
 void pesanBaru(int status[][JUMLAH_TEMPAT], int harga[][JUMLAH_DURASI], string labelDurasi);
-void kosongkanTempat(int statusPS3[], int statusPS4[]);
+void kosongkanTempat(int status[][JUMLAH_TEMPAT]);
 
 int main() {
     string labelDurasi[JUMLAH_DURASI] = {"1 Jam", "2 Jam", "3 Jam", "4 Jam", "5 Jam"};
