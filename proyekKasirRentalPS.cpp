@@ -109,7 +109,14 @@ void tampilkanHarga(int harga[][JUMLAH_DURASI], string labelDurasi[], int ps) {
     {
         cout << i + 1 << ". " << labelDurasi[i] << " - Rp " << harga[ps -1][i] << endl;
     }
-    
+
+}
+
+void tampilkanTempat(int status[][JUMLAH_TEMPAT], int ps) {
+    for (int i = 0; i < JUMLAH_TEMPAT; i++)
+    {
+        cout << "Tempat " << i + 1 << (status[ps - 1][i] == 0 ? "[Kosong]" : "[Terpakai]") << endl;
+    }
 }
 
 void kosongkanTempat(int statusPS3[], int statusPS4[]) {
