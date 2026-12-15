@@ -104,6 +104,14 @@ bool adaTempatKosong(int status[][JUMLAH_TEMPAT], int ps) {
     return false;
 }
 
+void tampilkanHarga(int harga[][JUMLAH_DURASI], string labelDurasi[], int ps) {
+    for (int i = 0; i < JUMLAH_DURASI; i++)
+    {
+        cout << i + 1 << ". " << labelDurasi[i] << " - Rp " << harga[ps -1][i] << endl;
+    }
+    
+}
+
 void kosongkanTempat(int statusPS3[], int statusPS4[]) {
     int ps, nomor;
 
