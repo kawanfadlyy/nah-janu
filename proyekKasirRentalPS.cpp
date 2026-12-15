@@ -22,126 +22,29 @@ void pesanBaru(int status[][JUMLAH_TEMPAT], int harga[][JUMLAH_DURASI], string l
 void kosongkanTempat(int statusPS3[], int statusPS4[]);
 
 int main() {
-    string namaPenyewa, rincianPesanan;
-    int pilihPS, pilihDurasi, pilihTempat, pilihBayar, totalHarga, konfirmasi, i, menuUtama;
-    string labelDurasi[5];
-    int statusPS3[5];
-    int statusPS4[5];
-    int hargaPS3[5];
-    int hargaPS4[5];
-    int tempatPS[5];
+    string labelDurasi[JUMLAH_DURASI] = {"1 Jam", "2 Jam", "3 Jam", "4 Jam", "5 Jam"};
 
-    labelDurasi[0] = "1 Jam";
-    labelDurasi[1] = "2 Jam";
-    labelDurasi[2] = "3 Jam";
-    labelDurasi[3] = "4 Jam";
-    labelDurasi[4] = "5 Jam";
-    hargaPS3[0] = 5000;
-    hargaPS3[1] = 10000;
-    hargaPS3[2] = 15000;
-    hargaPS3[3] = 20000;
-    hargaPS3[4] = 25000;
-    hargaPS4[0] = 7000;
-    hargaPS4[1] = 14000;
-    hargaPS4[2] = 21000;
-    hargaPS4[3] = 28000;
-    hargaPS4[4] = 35000;
-    tempatPS[0] = 1;
-    tempatPS[1] = 2;
-    tempatPS[2] = 3;
-    tempatPS[3] = 4;
-    tempatPS[4] = 5;
-    menuUtama = 0;
-    for (i = 0; i <= 4; i++) {
-        statusPS3[i] = 0;
-        statusPS4[i] = 0;
-    }
+    // indeks : 0 = ps3; 1 = ps4
+    int harga[2][JUMLAH_DURASI] = {
+        {5000, 10000, 15000, 20000, 25000},
+        {7000, 14000, 21000, 28000, 35000}
+    };
+    int status[2][JUMLAH_TEMPAT] = {0}; // 0 = kosong; 1 = terpakai
+
+    int menuUtama = 0;
     while (menuUtama != 3) {
-        cout << "=== RENTAL PS === 1. Pemesanan Baru | 2. Kosongkan Tempat | 3. Keluar" << endl;
-        cin >> menuUtama;
+        menuUtama = bacaAngka("\n=== RENTAL PS ===\n1. Pemesanan Baru | 2. Kosongkan Tempat | 3. Keluar", 1, 3);
+
         if (menuUtama == 1) {
-            cout << "Masukan Nama Penyewa:" << endl;
-            cin >> namaPenyewa;
-            pilihPS = 0;
-            while (pilihPS < 1 || pilihPS > 2) {
-                cout << "Pilih Konsol (1. PS 3 | 2. PS 4):" << endl;
-                cin >> pilihPS;
-                if (pilihPS == 1) {
-                    for (i = 0; i <= 4; i++) {
-                        cout << i + 1 << ". " << labelDurasi[i] << " - RP " << hargaPS3[i] << endl;
-                    }
-                } else {
-                    for (i = 0; i <= 4; i++) {
-                        cout << i + 1 << ". " << labelDurasi[i] << " - RP " << hargaPS4[i] << endl;
-                    }
-                }
-                pilihDurasi = 0;
-                while (pilihDurasi < 1 || pilihDurasi > 5) {
-                    cout << "Pilih Durasi (1-5):" << endl;
-                    cin >> pilihDurasi;
-                }
-                if (pilihPS == 1) {
-                    for (i = 0; i <= 4; i++) {
-                        if (statusPS3[i] == 0) {
-                            cout << "Tempat " << i + 1 << " [Kosong]" << endl;
-                        } else {
-                            cout << "Tempat " << i + 1 << " [Terpakai]" << endl;
-                        }
-                    }
-                    pilihTempat = 0;
-                    while (pilihTempat < 1 || pilihTempat > 5) {
-                        cout << "Pilih Nomor Tempat PS3 (1-5):" << endl;
-                        cin >> pilihTempat;
-                        if (pilihTempat >= 1 && pilihTempat <= 5) {
-                            if (statusPS3[pilihTempat - 1] == 1) {
-                                cout << "Maaf, tempat sudah terpakai! Pilih nomor lain." << endl;
-                                pilihTempat = 0;
-                            }
-                        }
-                    }
-                } else {
-                    for (i = 0; i <= 4; i++) {
-                        if (statusPS4[i] == 0) {
-                            cout << "Tempat " << i + 1 << " [Kosong]" << endl;
-                        } else {
-                            cout << "Tempat " << i + 1 << " [Terpakai]" << endl;
-                        }
-                    }
-                    pilihTempat = 0;
-                    while (pilihTempat < 1 || pilihTempat > 5) {
-                        cout << "Pilih Nomor Tempat PS4 (1-5):" << endl;
-                        cin >> pilihTempat;
-                        if (pilihTempat >= 1 && pilihTempat <= 5) {
-                            if (statusPS4[pilihTempat - 1] == 1) {
-                                cout << "Maaf, tempat sudah terpakai! Pilih nomor lain." << endl;
-                                pilihTempat = 0;
-                            }
-                        }
-                    }
-                }
-                totalHarga = hitungTotal(pilihPS, pilihDurasi, hargaPS3, hargaPS4);
-                rincianPesanan = string("Penyewa: ") + namaPenyewa + " | Tempat No: " + toString(pilihTempat);
-                cout << rincianPesanan << endl;
-                cout << "Total Harga: Rp " << totalHarga << endl;
-                cout << "Ketik 1 untuk Lakukan Pembayaran:" << endl;
-                cin >> konfirmasi;
-                if (konfirmasi == 1) {
-                    halamanPembayaran(totalHarga);
-                    if (pilihPS == 1) {
-                        statusPS3[pilihTempat - 1] = 1;
-                    } else {
-                        statusPS4[pilihTempat - 1] = 1;
-                    }
-                }
-            }
-        } else {
-            if (menuUtama == 2) {
-                kosongkanTempat(statusPS3, statusPS4);
-            }
+            pesanBaru(status, harga, labelDurasi);
+        } else if (menuUtama == 2)
+        {
+            kosongkanTempat(status);
         }
     }
+    cout << "Terimakasih!" << endl;
     return 0;
-}
+        
 
 void halamanPembayaran(int total) {
     int pilihBayar;
