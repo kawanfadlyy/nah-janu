@@ -3,15 +3,22 @@
 #include <string>
 #include <cstdlib>
 #include <cmath>
+#include <limits>
 
 using namespace std;
 
-// Headers
-string toString (double);
-int toInt (string);
-double toDouble (string);
-void halamanPembayaran(int total);
+//constanta
+const int JUMLAH_TEMPAT = 5;
+const int JUMLAH_DURASI = 5;
+
+// Prototype
+int bacaAngka(string pesan, int mininal, int maksimal);
+bool adaTempatKosong(int status[][JUMLAH_TEMPAT], int ps);
+void tampilkanHarga(int status[][JUMLAH_DURASI], string labelDurasi[], int ps);
+void tampilkanTempat(int status[][JUMLAH_TEMPAT], int ps);
 int hitungTotal(int ps, int durasi, int hargaPS3[], int hargaPS4[]);
+void halamanPembayaran(int total);
+void pesanBaru(int status[][JUMLAH_TEMPAT], int harga[][JUMLAH_DURASI], string labelDurasi);
 void kosongkanTempat(int statusPS3[], int statusPS4[]);
 
 int main() {
