@@ -123,6 +123,16 @@ int hitungTotal(int ps, int durasi, int harga[][JUMLAH_DURASI]) {
     return harga[ps - 1][durasi - 1];
 }
 
+void halamanPembayaran(int total) {
+    int pilihBayar = bacaAngka("Pilih Metode Pembayaran (1. DANA | 2. QRIS):", 1, 2);
+    if (pilihBayar == 1)
+    {
+        cout << "Silahkan transfer Rp " << total << " ke DANA: 081234567890 a.n Rental PS" << endl;
+    } else {
+        cout << "Silahkan scan QRIS Rental PS untuk membayar sebesar Rp " << total << endl;
+    }
+}
+
 void kosongkanTempat(int statusPS3[], int statusPS4[]) {
     int ps, nomor;
 
