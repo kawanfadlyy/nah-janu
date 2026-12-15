@@ -133,6 +133,57 @@ void halamanPembayaran(int total) {
     }
 }
 
+void pesanBaru(int status[][JUMLAH_TEMPAT], int harga[][JUMLAH_DURASI], string labelDurasi[]) {
+    // getline prevent error saat input spasi
+    string namaPenyewa = "";
+    while (namaPenyewa == "")
+    {
+        cout << "Masukkan nama penyewa:" << endl;
+        getline(cin, namaPenyewa);
+    }
+    
+    int ps = bacaAngka("Pilih konsol (1. PS 3 | 2. PS 4):", 1, 2);
+
+    //avoid infinite loop kalo tempat penuh
+    if (!adaTempatKosong(status, ps))
+    {
+        cout << "Maaf, semua tempat PS" << ps + 2 << " sedang terpakai. " << endl;
+        return;
+    }
+    
+    tampilkanHarga(harga, labelDurasi, ps);
+    int durasi = bacaAngka("Pilih Durasi (1-5):", 1, JUMLAH_DURASI);
+
+    tampilkanTempat(status, ps);
+    int tempat = 0;
+    while (tempat == 0)
+    {
+        tempat = bacaAngka("Pilih nomor tempat (1-5):", 1, JUMLAH_TEMPAT);
+        if (status[ps - 1][tempat - 1] == 1)
+        {
+            cout << "Maaf, tempat sudah terpakai, mohon pilih nomor lain." << endl;
+            tempat = 0;
+        }
+        
+    }
+
+    int totalHarga = hitungTotal(ps, durasi, harga);
+    cout << "Penyewa: " << namaPenyewa << " | PS" << ps + 2 << " | Tempat No: " << tempat << endl;
+    cout << "Total harga: Rp " << totalHarga << endl;
+
+    int konfirmasi = bacaAngka("Ketik 1 untuk lakukan pembayaran, 2 untuk pembatalan:", 1, 2);
+    if (konfirmasi == 1)
+    {
+        halamanPembayaran(totalHarga);
+        status[ps - 1][tempat - 1] = 1;
+        cout << "Pesanan berhasil! Selamat bermain. " << namaPenyewa << "." << endl;
+    } else {
+        cout << "Pesanan telah dibatalkan." << endl;
+    }
+    
+    
+}
+
 void kosongkanTempat(int statusPS3[], int statusPS4[]) {
     int ps, nomor;
 
