@@ -1,10 +1,10 @@
 # Proyek UAS Pemrograman Komputer ini saya namakan Kasir Rental PS
-Pada proyek ini, saya membuat kasir rental PS karena kebanyakan rental PS yang sering saya temui melakukan pencatatan data secara manual dengan proyek ini saya harap dapat memudahkan seorang penjaga rental PS tanpa mencatat semuanya secara manual lagi.
+Pada proyek ini, saya membuat kasir rental PS karena kebanyakan rental PS yang sering saya temuin melakukan pencatatan data secara manual dengan proyek ini saya harap dapat memudahkan seorang penjaga rental PS tanpa mencatat semuanya secara manual lagi.
 
 ## Pada dasarnya proyek ini memiliki 6 fitur menu utama yaitu 
- - pertama fitur pemesanan baru untuk menginput data penyewa PS3/4 seperti masukan nama penyewa, memilih konsol PS3 atau PS4, memilih durasi bermain dengan harga tertera di sampingnya, memilih nomor tempat PS-nya jika terpakai terpaksa harus memilih tempat yang kosong, setelah itu, inputan data sebelumnya di print mulai dari nama penyewa, konsol yang dipilih, dan nomor tempat untuk mentotalkan harga seluruhnya, untuk melanjutkan pembayaran input nomor "1" untuk lakukan pembayaran, kemudian memilih metode pembayaran dana atau qris, dan prosesnya selesai.
- - kedua fitur kosongkan tempat digunakan untuk mengubah nilai tempat yang dipesan sebelumnya terpakai menjadi kosong karena durasi bermain penyewa sebelumnya sudah habis.
- - ketiga fitur lihat riwayat berguna untuk melihat riwayat pesanan mulai dari nama penyewa, konsol yang dipilih, nomor tempat yang dipilih, durasi waktu bermain, dan harga yang harus di bayar beserta total pendapatan.
+ - pertama fitur pemesanan baru untuk menginput data penyewa PS3/4 seperti masukan nama penyewa, memilih konsol PS3 atau PS4, memilih durasi bermain dengan harga      tertera di sampingnya, memilih nomor tempat PS-nya jika terpakai terpaksa harus memilih tempat yang kosong, setelah itu, inputan data sebelumnya di print mulai     dari nama penyewa, konsol yang dipilih, dan nomor tempat untuk mentotalkan harga seluruhnya, untuk melanjutkan pembayaran input nomor "1" untuk lakukan             pembayaran, kemudian memilih metode pembayaran dana atau qris, dan prosesnya selesai.
+ - kedua fitur kosongkan tempat digunakan untuk mengubah nilai tempat yang dipesan sebelumnya terpakai menjadi kosong karena durasi bermain penyewa sebelumnya         sudah habis.
+ - ketiga fitur lihat riwayat berguna untuk melihat riwayat pesanan mulai dari nama penyewa, konsol yang dipilih, nomor tempat yang dipilih, durasi waktu bermain,     dan harga yang harus di bayar beserta total pendapatan.
  - keempat fitur cari pesanan digunakan untuk mencari nama penyewa yang harus menginput nama sama persis.
  - kelima fitur urutkan riwayat digunakan untuk mengurutkan total harga dari yang yang termurah atau termahal dulu.
  - keenam fitur keluar untuk keluar dari program.
